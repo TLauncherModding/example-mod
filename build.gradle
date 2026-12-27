@@ -1,5 +1,43 @@
-plugins {
-    id 'com.asbestosstar.tl-loom' version '0.1.0'
+buildscript {
+    repositories {
+        exclusiveContent {
+            forRepository {
+                ivy {
+                    name = 'tlLoomGitHubReleases'
+                    url = uri('https://github.com/Asbestosstar/tl-loom/releases/download')
+                    patternLayout { artifact 'v[revision]/[artifact]-[revision].[ext]' }
+                    metadataSources { artifact() }
+                }
+            }
+            filter { includeModule('com.asbestosstar', 'tl-loom') }
+        }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.asbestosstar:tl-loom:0.1.1'
+        // GitHub publishes the plugin JAR without dependency metadata.
+        classpath 'com.google.code.gson:gson:2.13.2'
+        classpath 'net.fabricmc:access-widener:2.1.0'
+        classpath 'org.ow2.asm:asm:9.10.1'
+    }
+}
+
+apply plugin: 'com.asbestosstar.tl-loom'
+
+if (!providers.gradleProperty('tlmodloader-build').isPresent()) {
+    repositories {
+        exclusiveContent {
+            forRepository {
+                ivy {
+                    name = 'tlModLoaderGitHubReleases'
+                    url = uri('https://github.com/TLauncherModding/tlmodloader/releases/download')
+                    patternLayout { artifact 'v[revision]/[artifact]-[revision].[ext]' }
+                    metadataSources { artifact() }
+                }
+            }
+            filter { includeModule('com.asbestosstar', 'tlmodloader') }
+        }
+    }
 }
 
 group = 'com.asbestosstar.examplemod'

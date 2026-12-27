@@ -2,7 +2,7 @@
 
 This project builds a TLauncher mod with a Mixin and an access widener. `tlauncher-version` in `gradle.properties` pins the release. TL Loom downloads the launcher and its dependencies; you do not need to install TLauncher first.
 
-Run these commands from the example directory with the included Gradle Wrapper (`gradlew.bat` on Windows). They use TL Loom from Maven Central. To test a local TL Loom checkout instead, add `-Ptl-loom-build=../tl-loom/central`.
+Run these commands from the example directory with the included Gradle Wrapper (`gradlew.bat` on Windows). By default, Gradle downloads [TL Loom 0.1.1](https://github.com/Asbestosstar/tl-loom/releases/tag/v0.1.1) and [TLModLoader 1.0.5](https://github.com/TLauncherModding/tlmodloader/releases/tag/v1.0.5) from GitHub Releases. The TL Loom version is pinned in `build.gradle`, and the loader version is pinned in `gradle.properties`. To test a local TL Loom checkout instead, add `-Ptl-loom-build=../tl-loom/central`.
 
 ```sh
 ./gradlew build
