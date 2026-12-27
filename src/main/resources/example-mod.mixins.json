@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.asbestosstar.examplemod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["TLauncherMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

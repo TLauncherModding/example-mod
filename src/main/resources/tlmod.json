@@ -1,0 +1,6 @@
+{
+  "id": "example-mod",
+  "version": "1.0.0",
+  "mixins": ["example-mod.mixins.json"],
+  "accessWideners": ["example-mod.accesswidener"]
+}

@@ -1,0 +1,10 @@
+plugins {
+    id 'com.asbestosstar.tl-loom' version '0.1.0'
+}
+
+group = 'com.asbestosstar.examplemod'
+version = '1.0.0'
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
